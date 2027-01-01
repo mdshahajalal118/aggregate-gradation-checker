@@ -1,0 +1,147 @@
+$ python -m gradation.cli analyze examples/sieve_results.csv --out results/example_analysis.csv
+Sample FA-1
+ sieve_mm  mass_retained_g  pct_retained  cum_pct_retained  pct_passing
+     9.50              0.0          0.00              0.00       100.00
+     4.75             12.0          2.40              2.40        97.60
+     2.36             58.0         11.59             13.98        86.02
+     1.18            102.0         20.38             34.36        65.64
+     0.60            118.0         23.57             57.93        42.07
+     0.30            125.0         24.97             82.90        17.10
+     0.15             62.0         12.39             95.29         4.71
+  Pan: 23 g
+  Fineness modulus: 2.87
+  Maximum size: 9.5 mm   Nominal maximum size: 4.75 mm
+  Mass check: sum 500 g, original 500.6 g, difference 0.12% (tolerance 0.3%): ok
+
+Sample CA-57
+ sieve_mm  mass_retained_g  pct_retained  cum_pct_retained  pct_passing
+    37.50              0.0          0.00              0.00       100.00
+    25.00            300.0          3.00              3.00        97.00
+    19.00           2400.0         23.97             26.97        73.03
+    12.50           3300.0         32.96             59.93        40.07
+     9.50           2100.0         20.97             80.90        19.10
+     4.75           1500.0         14.98             95.88         4.12
+     2.36            250.0          2.50             98.38         1.62
+     1.18             50.0          0.50             98.88         1.12
+     0.60             30.0          0.30             99.18         0.82
+     0.30             20.0          0.20             99.38         0.62
+     0.15             20.0          0.20             99.58         0.42
+  Pan: 30 g
+  Fineness modulus: 6.99
+  Maximum size: 37.5 mm   Nominal maximum size: 25 mm
+  Mass check: sum 10000 g, original 10012 g, difference 0.12% (tolerance 0.3%): ok
+
+Sample RCA-57
+ sieve_mm  mass_retained_g  pct_retained  cum_pct_retained  pct_passing
+    37.50              0.0          0.00              0.00       100.00
+    25.00            350.0          3.49              3.49        96.51
+    19.00           2000.0         19.96             23.45        76.55
+    12.50           2700.0         26.95             50.40        49.60
+     9.50           2000.0         19.96             70.36        29.64
+     4.75           1750.0         17.47             87.82        12.18
+     2.36            550.0          5.49             93.31         6.69
+     1.18            250.0          2.50             95.81         4.19
+     0.60            150.0          1.50             97.31         2.69
+     0.30            100.0          1.00             98.30         1.70
+     0.15             70.0          0.70             99.00         1.00
+  Pan: 80 g
+  Fineness modulus: 6.65
+  Maximum size: 37.5 mm   Nominal maximum size: 25 mm
+  Mass check: sum 10000 g, original 10020 g, difference 0.20% (tolerance 0.3%): ok
+
+
+Saved to results/example_analysis.csv
+
+$ python -m gradation.cli check examples/sieve_results.csv --grading c33-fine --sample FA-1 --out results/example_check_fine.csv
+Grading: c33-fine (Fine aggregate)
+
+Sample FA-1
+ sieve_mm  pct_passing  lower  upper status  outside_by
+     9.50       100.00  100.0  100.0     ok         0.0
+     4.75        97.60   95.0  100.0     ok         0.0
+     2.36        86.02   80.0  100.0     ok         0.0
+     1.18        65.64   50.0   85.0     ok         0.0
+     0.60        42.07   25.0   60.0     ok         0.0
+     0.30        17.10    5.0   30.0     ok         0.0
+     0.15         4.71    0.0   10.0     ok         0.0
+  Fineness modulus 2.87, limits 2.3 to 3.1: ok
+  Result: within the grading limits
+
+
+Saved to results/example_check_fine.csv
+
+$ python -m gradation.cli check examples/sieve_results.csv --grading c33-57 --sample CA-57 --sample RCA-57 --out results/example_check_57.csv
+Grading: c33-57 (Coarse aggregate, size number 57)
+
+Sample CA-57
+ sieve_mm  pct_passing  lower  upper status  outside_by
+    37.50       100.00  100.0  100.0     ok         0.0
+    25.00        97.00   95.0  100.0     ok         0.0
+    12.50        40.07   25.0   60.0     ok         0.0
+     4.75         4.12    0.0   10.0     ok         0.0
+     2.36         1.62    0.0    5.0     ok         0.0
+  Result: within the grading limits
+
+Sample RCA-57
+ sieve_mm  pct_passing  lower  upper status  outside_by
+    37.50       100.00  100.0  100.0     ok        0.00
+    25.00        96.51   95.0  100.0     ok        0.00
+    12.50        49.60   25.0   60.0     ok        0.00
+     4.75        12.18    0.0   10.0   HIGH        2.18
+     2.36         6.69    0.0    5.0   HIGH        1.69
+  Result: OUTSIDE the grading limits
+
+
+Saved to results/example_check_57.csv
+
+$ python -m gradation.cli blend examples/sieve_results.csv --mix FA-1=40 CA-57=60 --max-size 25 --optimise rms --out results/example_blend.csv
+Blend: FA-1 40%, CA-57 60%
+ sieve_mm   FA-1  CA-57  combined  power_line  deviation
+    37.50 100.00 100.00    100.00           -          -
+    25.00 100.00  97.00     98.20      100.00      -1.80
+    19.00 100.00  73.03     83.82       88.38      -4.56
+    12.50 100.00  40.07     64.04       73.20      -9.16
+     9.50 100.00  19.10     51.46       64.70     -13.24
+     4.75  97.60   4.12     41.51       47.36      -5.85
+     2.36  86.02   1.62     35.38       34.57       0.80
+     1.18  65.64   1.12     26.93       25.31       1.62
+     0.60  42.07   0.82     17.32       18.67      -1.35
+     0.30  17.10   0.62      7.21       13.67      -6.45
+     0.15   4.71   0.42      2.14       10.00      -7.87
+  Fineness modulus of the blend: 5.34
+  Root-mean-square deviation from the 0.45-power line (maximum size 25 mm): 6.53 percentage points
+
+Search in 1% steps for the smallest deviation from the power line
+Best blend: FA-1 47%, CA-57 53%
+ sieve_mm   FA-1  CA-57  combined  power_line  deviation
+    37.50 100.00 100.00    100.00           -          -
+    25.00 100.00  97.00     98.41      100.00      -1.59
+    19.00 100.00  73.03     85.71       88.38      -2.68
+    12.50 100.00  40.07     68.24       73.20      -4.97
+     9.50 100.00  19.10     57.12       64.70      -7.58
+     4.75  97.60   4.12     48.05       47.36       0.69
+     2.36  86.02   1.62     41.29       34.57       6.71
+     1.18  65.64   1.12     31.44       25.31       6.14
+     0.60  42.07   0.82     20.21       18.67       1.54
+     0.30  17.10   0.62      8.36       13.67      -5.30
+     0.15   4.71   0.42      2.44       10.00      -7.57
+  Fineness modulus of the blend: 5.05
+  Root-mean-square deviation from the 0.45-power line (maximum size 25 mm): 5.13 percentage points
+
+
+Saved to results/example_blend.csv
+
+$ python -m gradation.cli consistency examples/sand_series.csv --out results/example_consistency.csv
+Fineness modulus tolerance: 0.2   Base value: mean of up to 10 preceding samples
+sample_id       date   fm  base_fm  difference flag
+       S1 2026-03-02 2.78        -           -     
+       S2 2026-03-09 2.83     2.78        0.05   ok
+       S3 2026-03-16 2.70     2.80       -0.10   ok
+       S4 2026-03-23 2.82     2.77        0.05   ok
+       S5 2026-03-30 3.14     2.78        0.36 FLAG
+       S6 2026-04-06 2.80     2.85       -0.05   ok
+
+Samples flagged: 1 of 6
+
+Saved to results/example_consistency.csv
+
