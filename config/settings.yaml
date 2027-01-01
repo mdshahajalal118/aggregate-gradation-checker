@@ -1,0 +1,26 @@
+# Settings for the Aggregate Gradation Checker.
+#
+# IMPORTANT: these are the author's working values. They have NOT been checked against
+# a specific edition of any standard. Set them from the test method and the project
+# specification that govern your work.
+
+# Sum of the masses on all sieves and the pan must agree with the original dry sample
+# mass within this percentage of the original mass. Author's reading of the test
+# method (ASTM C136), to be confirmed.
+mass_tolerance_percent: 0.3
+
+# Nominal maximum size is reported as the smallest sieve with at least this percent
+# passing. This is a working rule applied to test data, not a definition from a standard.
+nominal_max_min_passing: 90
+
+# A sample is flagged when its fineness modulus differs from the base value by more
+# than this. Commonly cited limit for fine aggregate, to be confirmed against the
+# specification.
+fm_tolerance: 0.20
+
+# When no base fineness modulus is given, the base is the mean of up to this many
+# preceding samples.
+fm_base_window: 10
+
+# Exponent of the maximum-density (power) line used by the blend command.
+power_exponent: 0.45

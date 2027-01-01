@@ -1,0 +1,46 @@
+# Grading limits: percent passing, by mass, on each sieve.
+#
+# IMPORTANT: every grading below is a STARTING VALUE. Confirm each number against the
+# current edition of the specification before any use.
+#
+# To add your own grading, copy a block, give it a new name and edit the numbers:
+#
+#   my-agency-grading:                # the name used with --grading
+#     description: free text
+#     limits:                         # sieve opening in mm: [lower, upper] percent passing
+#       25: [100, 100]
+#       12.5: [40, 70]
+#     fineness_modulus: [2.3, 3.1]    # optional: [lower, upper]
+
+c33-fine:
+  # author's transcription of the commonly cited ASTM C33 limits; confirm against the current edition before use
+  description: Fine aggregate
+  limits:
+    9.5: [100, 100]
+    4.75: [95, 100]
+    2.36: [80, 100]
+    1.18: [50, 85]
+    0.6: [25, 60]
+    0.3: [5, 30]
+    0.15: [0, 10]
+  fineness_modulus: [2.3, 3.1]
+
+c33-57:
+  # author's transcription of the commonly cited ASTM C33 limits; confirm against the current edition before use
+  description: Coarse aggregate, size number 57
+  limits:
+    37.5: [100, 100]
+    25: [95, 100]
+    12.5: [25, 60]
+    4.75: [0, 10]
+    2.36: [0, 5]
+
+c33-67:
+  # author's transcription of the commonly cited ASTM C33 limits; confirm against the current edition before use
+  description: Coarse aggregate, size number 67
+  limits:
+    25: [100, 100]
+    19: [90, 100]
+    9.5: [20, 55]
+    4.75: [0, 10]
+    2.36: [0, 5]
